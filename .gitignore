@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+# third-party code fetched by scripts/setup_third_party.sh
+/third_party/
+# local data and outputs
+/data/
+/work/
+# the teacher's weights are not ours to redistribute (see docs/INSTALL.md)
+/weights/utonia*.pth

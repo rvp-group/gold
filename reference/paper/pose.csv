@@ -1,0 +1,9 @@
+variant,setting,dataset,sequence,mode,queries,translation,rotation,success,unregistered
+gold,newer_college_upright,newer_college,stairs,upright,132,0.1312,1.4361,0.8864,0
+gold,newer_college_upright,newer_college,cloister,upright,468,0.0407,0.5969,0.9957,0
+gold,newer_college_upright,newer_college,maths_easy,upright,38,0.0569,0.0948,1.0000,0
+gold,newer_college_upright,newer_college,underground_easy,upright,121,0.1383,0.6993,0.9669,0
+gold,newer_college_upright,newer_college,all,upright,759,0.0577,0.6538,0.9723,0
+gold,helipr_town03_upright,helipr,town03_vlp16,upright,1816,0.3504,0.1356,0.9675,0
+gold,kitti_upright,kitti,00,upright,864,0.4672,0.2120,0.9306,0
+gold,kitti_tilt90,kitti,00,tilt90,867,0.7826,0.3192,0.7855,0

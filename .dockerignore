@@ -1,0 +1,6 @@
+# The image holds the software environment only: docker/run.sh mounts the repository, the data and the outputs at
+# run time. The build needs nothing from the repository but these files.
+*
+!docker/requirements.txt
+!docker/constraints.txt
+!scripts/setup_third_party.sh

@@ -1,0 +1,138 @@
+{
+  "gold_student.pt": {
+    "sha256": "bae9fecf6b6ba18b475cad047784175457f206ceb66af3c2e44f3f295c3afacd",
+    "bytes": 53970907,
+    "kind": "student",
+    "description": "Distilled student: LitePT-S backbone (72 features per voxel) and the projector used only in training; final checkpoint after 30 epochs on KITTI 03-10.",
+    "paper": "GOLD: every result of the method (Tables II-XVIII, Figs. 1 and 5)",
+    "training": "python tools/cache_teacher_features.py && python tools/distill_student.py --out $GOLD_WORK/training/gold_student"
+  },
+  "gold_head.pt": {
+    "sha256": "6bc3fb299f1834a094744e69aba8335f6f9b70be341d2d6c7f0e2675dc7c1690",
+    "bytes": 17251412,
+    "kind": "netvlad_head",
+    "description": "Global-descriptor head (MLP + NetVLAD, 256-d) on the frozen student; epoch 9 of 10, the best KITTI 02 AUC.",
+    "paper": "GOLD: global descriptor (first list) and plain local features",
+    "training": "python tools/train_head.py --student weights/gold_student.pt --out $GOLD_WORK/training/gold_head"
+  },
+  "shell_pca.pt": {
+    "sha256": "71c391845cf806b517b577a8e0cd14ac1783e0b13e32729ca91518a7a66afd58",
+    "bytes": 204813,
+    "kind": "shell_pca",
+    "description": "Per-shell PCA of the shell-context descriptor: mean and 32 principal axes for each of the 6 shells, fitted on shell means of KITTI 03-10.",
+    "paper": "GOLD: shell-context descriptors (Eq. 2)",
+    "training": "python tools/fit_shell_pca.py --student weights/gold_student.pt --head weights/gold_head.pt --out $GOLD_WORK/fits/shell_pca.pt"
+  },
+  "shell_vocabulary.pt": {
+    "sha256": "c6cede37ad00b12905271ac2e44473f57574f2eff0d9eadf7191c2c5524ba1cd",
+    "bytes": 788285,
+    "kind": "vocabulary",
+    "description": "Vocabulary of the match kernel: 1024 words fitted by spherical k-means on shell-context descriptors of KITTI 03-10.",
+    "paper": "GOLD: second list (Sec. III-C)",
+    "training": "python tools/fit_vocabulary.py --features shell_context --student weights/gold_student.pt --head weights/gold_head.pt --shell-pca weights/shell_pca.pt --out $GOLD_WORK/fits/shell_vocabulary.pt"
+  },
+  "ablation/no_sensor_augmentation_student.pt": {
+    "sha256": "3562bf479b306846eb05528f66c3afa26fe9c40b0bc4b031f2b8762ef15338b3",
+    "bytes": 53979531,
+    "kind": "student",
+    "description": "Student distilled without the sensor masks (random rotations only); final checkpoint after 30 epochs.",
+    "paper": "Table V(a): no sensor masks",
+    "training": "python tools/cache_teacher_features.py && python tools/distill_student.py --no-sensor-masks --out $GOLD_WORK/training/no_sensor_augmentation_student"
+  },
+  "ablation/no_sensor_augmentation_head.pt": {
+    "sha256": "b06459290720d5f450ff0527107c892d0b7ba665f77fa0f0a18b0ffa721be406",
+    "bytes": 17251746,
+    "kind": "netvlad_head",
+    "description": "Global-descriptor head on the student distilled without sensor masks; epoch 9 of 10, the best KITTI 02 AUC.",
+    "paper": "Table V(a): no sensor masks",
+    "training": "python tools/train_head.py --student weights/ablation/no_sensor_augmentation_student.pt --out $GOLD_WORK/training/no_sensor_augmentation_head"
+  },
+  "ablation/seed_a_student.pt": {
+    "sha256": "7f4197fa1ddc5770df108f9b9a9abc32875ea3356c5fc7a6d622914701e900b4",
+    "bytes": 53971403,
+    "kind": "student",
+    "description": "Second distillation run of the student (run spread), trained with an additional random sub-voxel shift of the voxel grid; final checkpoint after 30 epochs.",
+    "paper": "Table V(a): run spread",
+    "training": "python tools/cache_teacher_features.py && python tools/distill_student.py --voxel-shift --seed 1 --out $GOLD_WORK/training/seed_a_student"
+  },
+  "ablation/seed_a_head.pt": {
+    "sha256": "fdaa509435548ba8e708e99b5fbd6b2f926b13dcc279a8f87a4d5d624ba768a8",
+    "bytes": 17251442,
+    "kind": "netvlad_head",
+    "description": "Global-descriptor head on the seed-a student; epoch 8 of 10, the best KITTI 02 AUC.",
+    "paper": "Table V(a): run spread",
+    "training": "python tools/train_head.py --student weights/ablation/seed_a_student.pt --seed 1 --out $GOLD_WORK/training/seed_a_head"
+  },
+  "ablation/seed_a_shell_pca.pt": {
+    "sha256": "4229db7ef3d3ce0d62c1c60e928c235e030dfe7bf3a529ff8c2f0cac92772022",
+    "bytes": 204869,
+    "kind": "shell_pca",
+    "description": "Per-shell PCA of the shell-context descriptor of the seed-a student and head.",
+    "paper": "Table V(a): run spread",
+    "training": "python tools/fit_shell_pca.py --student weights/ablation/seed_a_student.pt --head weights/ablation/seed_a_head.pt --out $GOLD_WORK/fits/seed_a_shell_pca.pt"
+  },
+  "ablation/seed_a_shell_vocabulary.pt": {
+    "sha256": "2efc9d051e91040c5b133d40cfd9d6958cdfb5a100d132a8e221b9a9671dc411",
+    "bytes": 788398,
+    "kind": "vocabulary",
+    "description": "Second-list vocabulary (1024 words) of the seed-a student and head.",
+    "paper": "Table V(a): run spread",
+    "training": "python tools/fit_vocabulary.py --features shell_context --student weights/ablation/seed_a_student.pt --head weights/ablation/seed_a_head.pt --shell-pca weights/ablation/seed_a_shell_pca.pt --out $GOLD_WORK/fits/seed_a_shell_vocabulary.pt"
+  },
+  "ablation/seed_b_student.pt": {
+    "sha256": "bf06f2a76859df0a159f25bc863f05bc7bfa088fbe08cb10a1657cc9554c2b9a",
+    "bytes": 53971403,
+    "kind": "student",
+    "description": "Third distillation run of the student (run spread), trained with an additional random sub-voxel shift of the voxel grid; final checkpoint after 30 epochs.",
+    "paper": "Table V(a): run spread",
+    "training": "python tools/cache_teacher_features.py && python tools/distill_student.py --voxel-shift --seed 2 --out $GOLD_WORK/training/seed_b_student"
+  },
+  "ablation/seed_b_head.pt": {
+    "sha256": "22552c2daa2551670552ce81ce8eda85facc470857b234a5362abffd328be2ca",
+    "bytes": 17251442,
+    "kind": "netvlad_head",
+    "description": "Global-descriptor head on the seed-b student; epoch 6 of 10, the best KITTI 02 AUC.",
+    "paper": "Table V(a): run spread",
+    "training": "python tools/train_head.py --student weights/ablation/seed_b_student.pt --seed 2 --out $GOLD_WORK/training/seed_b_head"
+  },
+  "ablation/seed_b_shell_pca.pt": {
+    "sha256": "27854ced77de1788cff75e00a284079de192c7205ccf1471f3ed10c1e60135f1",
+    "bytes": 204869,
+    "kind": "shell_pca",
+    "description": "Per-shell PCA of the shell-context descriptor of the seed-b student and head.",
+    "paper": "Table V(a): run spread",
+    "training": "python tools/fit_shell_pca.py --student weights/ablation/seed_b_student.pt --head weights/ablation/seed_b_head.pt --out $GOLD_WORK/fits/seed_b_shell_pca.pt"
+  },
+  "ablation/seed_b_shell_vocabulary.pt": {
+    "sha256": "06d144c43fe755ca713a40a8d0bc3b250901e133886235a070459b74ae54654c",
+    "bytes": 788398,
+    "kind": "vocabulary",
+    "description": "Second-list vocabulary (1024 words) of the seed-b student and head.",
+    "paper": "Table V(a): run spread",
+    "training": "python tools/fit_vocabulary.py --features shell_context --student weights/ablation/seed_b_student.pt --head weights/ablation/seed_b_head.pt --shell-pca weights/ablation/seed_b_shell_pca.pt --out $GOLD_WORK/fits/seed_b_shell_vocabulary.pt"
+  },
+  "ablation/no_distillation.pt": {
+    "sha256": "eb13bdbbdf7d2a886edc060beeabbc4f19481132c1efaa8002e5e8e38a8250f8",
+    "bytes": 68227184,
+    "kind": "end_to_end",
+    "description": "Backbone and global-descriptor head trained together from scratch with the triplet loss, no teacher; epoch 4 of 10, the best KITTI 02 AUC among the epochs trained with the full mix of rotations (the fourth on).",
+    "paper": "Table V(a): no distillation",
+    "training": "python tools/train_no_distillation.py --out $GOLD_WORK/training/no_distillation"
+  },
+  "ablation/teacher_netvlad_head.pt": {
+    "sha256": "d8f39945add064da5221e2d38170ad935be2e59c0f2f5f57ff822bfd70476200",
+    "bytes": 18597177,
+    "kind": "netvlad_head",
+    "description": "Global-descriptor head on the frozen teacher's 1386-d features (upright training scans); epoch 10 of 10, the best KITTI 02 AUC.",
+    "paper": "Table V(a): teacher + NetVLAD",
+    "training": "python tools/cache_teacher_features.py && python tools/train_teacher_netvlad.py --out $GOLD_WORK/training/teacher_netvlad_head"
+  },
+  "ablation/plain_feature_vocabulary.pt": {
+    "sha256": "6d057fb7b59a0d9cbfe7707edb012592de54e8ce2da627f96fb5cf64733b641d",
+    "bytes": 264117,
+    "kind": "vocabulary",
+    "description": "Vocabulary of a match kernel on plain local features averaged in 0.5 m cells: 256 words fitted by spherical k-means on KITTI 03-10.",
+    "paper": "Table V(a): second list of '+ verifier, MLP features' and '+ shell-context matching'",
+    "training": "python tools/fit_vocabulary.py --features plain_cells --student weights/gold_student.pt --head weights/gold_head.pt --out $GOLD_WORK/fits/plain_feature_vocabulary.pt"
+  }
+}

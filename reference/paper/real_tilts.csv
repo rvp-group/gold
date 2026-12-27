@@ -1,0 +1,10 @@
+variant,dataset,third,queries,tilt_median,tilt_max,opposite,r1
+gold,newer_college,low,280,1.8110,3.7271,0.2821,0.9786
+gold,newer_college,mid,278,3.8453,7.3628,0.3669,0.9209
+gold,newer_college,high,279,6.6901,19.7038,0.4659,0.9247
+gold,oxford_forests,low,199,3.8657,16.3310,0.1256,0.9799
+gold,oxford_forests,mid,200,9.0190,19.5265,0.5250,0.9700
+gold,oxford_forests,high,199,14.7085,27.5133,0.7688,0.8693
+gold,helipr,low,1941,1.5073,2.8408,0.5064,0.9907
+gold,helipr,mid,1939,2.6131,3.4456,0.6643,0.8762
+gold,helipr,high,1941,3.4709,6.0136,0.9876,0.7063
