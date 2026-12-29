@@ -1,6 +1,8 @@
-# GOLD
+<h1 align="center">GOLD</h1>
 
-**Gravity-Free, Orientation-Invariant LiDAR Place Recognition with Utonia-Distilled Features**
+<h3 align="center">Gravity-Free, Orientation-Invariant LiDAR Place Recognition with Utonia-Distilled Features</h3>
+
+<p align="center"><a href="https://arxiv.org/abs/2612.43654">Paper (arXiv:2612.43654)</a></p>
 
 ![One LiDAR scan tilted from 0 to 180 degrees and back: the features of the Utonia teacher (above) change with the tilt, those of the GOLD student (below) stay almost unchanged](docs/tilt_teacher_student.gif)
 
@@ -24,10 +26,10 @@ global descriptor and into shell-context descriptors at keypoints. With both, GO
 scans, verifies each candidate by registering it to the query, and returns the best one as the recognized place, with
 its pose.*
 
-This repository holds the code and the trained weights of the paper, the tools that reproduce the results the paper
-reports for GOLD (Tables I to VII, Tables VIII to XVIII in the appendix of the paper, Figs. 1 and 5) up to the
-repeatability described in [docs/REPRODUCE.md](docs/REPRODUCE.md#repeatability), and the code that trains every
-released weight file.
+This repository holds the code and the trained weights of the [paper](https://arxiv.org/abs/2612.43654), the tools
+that reproduce the results the paper reports for GOLD (Tables I to VII, Tables VIII to XVIII in the appendix of the
+paper, Figs. 1 and 5) up to the repeatability described in [docs/REPRODUCE.md](docs/REPRODUCE.md#repeatability), and
+the code that trains every released weight file.
 
 ## Quick start
 
@@ -69,7 +71,7 @@ Everything runs in a Docker image; the commands below are run from the root of t
 
 ## Hardware
 
-The paper's results were produced on one workstation with an Intel Core i9-14900KF, 62 GB of RAM and an NVIDIA GeForce
+The paper's results were produced on one workstation with an Intel Core i9-14900KF, 64 GB of RAM and an NVIDIA GeForce
 RTX 5090 with 32 GB of memory. GOLD keeps its map on the GPU: the peak GPU memory on KITTI 00 is 8,576 MiB (Table VI)
 and the map of a HeLiPR sequence takes about 10 GiB; `nvidia-smi` showed 28.5 GB for the inter-session run of Table II
 and 31 GB for the HeLiPR run of Table VII (PyTorch's cache included). GPUs with less memory are untested. The
@@ -152,4 +154,16 @@ GOLD builds on the work of others, used under their terms:
 
 ## Citation
 
-The citation entry will be added on publication.
+If you use GOLD, please cite the paper:
+
+```bibtex
+@misc{ferrari2026gold,
+  title         = {{GOLD}: Gravity-Free, Orientation-Invariant {LiDAR} Place Recognition with {Utonia}-Distilled Features},
+  author        = {Ferrari, Simone and Giacomini, Emanuele and Di Giammarino, Luca and Grisetti, Giorgio},
+  year          = {2026},
+  eprint        = {2612.43654},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2612.43654}
+}
+```

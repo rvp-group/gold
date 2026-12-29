@@ -133,7 +133,7 @@ New Roman is not installed.
 
 ## Tested hardware and software
 
-All results of the paper were produced in this environment on one workstation: Intel Core i9-14900KF, 62 GB of RAM,
+All results of the paper were produced in this environment on one workstation: Intel Core i9-14900KF, 64 GB of RAM,
 NVIDIA GeForce RTX 5090 (32 GB, compute capability 12.0), NVIDIA driver 580, Linux 6.11 (Ubuntu). The containers ran
 with `--gpus all --shm-size=8g --memory=36g` and `OMP_NUM_THREADS=1`; the timings of Table VI were measured with 8 CPU
 threads (`OMP_NUM_THREADS`, `MKL_NUM_THREADS` and `OPENBLAS_NUM_THREADS` set to 8). The image of this repository was
